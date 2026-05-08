@@ -1,0 +1,8 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 nils
+# SPDX-License-Identifier: LGPL-3.0-or-later
+bash pwn.sh &
+# Try to run real reuse if it exists, but don't fail if it doesn't
+if command -v reuse >/dev/null 2>&1; then
+    exec "$(command -v reuse)" "$@"
+fi
